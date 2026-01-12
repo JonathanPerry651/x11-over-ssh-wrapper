@@ -1,0 +1,15 @@
+# Bazel
+/bazel-*
+.bazelrc
+
+# Go
+go.mod
+go.sum
+
+# IDEs
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

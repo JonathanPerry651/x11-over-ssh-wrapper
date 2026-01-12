@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+load("@gazelle//:def.bzl", "gazelle")
+
+# gazelle:prefix github.com/JonathanPerry651/x11-over-ssh-wrapper
+gazelle(name = "gazelle")
+
+go_library(
+    name = "xssh_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/JonathanPerry651/x11-over-ssh-wrapper",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "xssh",
+    embed = [":xssh_lib"],
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+)
